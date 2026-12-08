@@ -1,0 +1,13 @@
+wget https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2024.05-1.tar.xz
+tar -xf aarch64--glibc--stable-2024.05-1.tar.xz
+export PATH=$PWD/aarch64--glibc--stable-2024.05-1/bin:$PATH
+make clean
+make
+file hello
+file libmessage.so
+aarch64-linux-readelf -d hello | grep NEEDED
+aarch64-linux-readelf -s hello
+aarch64-linux-readelf -d hello | grep RPATH
+aarch64-linux-readelf -d libmessage.so | grep NEEDED
+aarch64-linux-readelf -s libmessage.so
+aarch64-linux-readelf -d libmessage.so | grep RPATH
